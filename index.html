@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Julekalender 2026 – Gemini og NotebookLM</title>
+  <meta name="description" content="En interaktiv julekalender med 24 tips, oppdagelser og utfordringer om Google Gemini og NotebookLM for lærere og elever i videregående skole.">
+  <meta name="theme-color" content="#0f2a3f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="hopp-til" href="#kalender">Hopp til lukene</a>
+
+  <canvas id="sno" aria-hidden="true"></canvas>
+
+  <header class="topp">
+    <svg class="scene" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="maaneglod" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff8dc" stop-opacity=".55"/>
+          <stop offset="100%" stop-color="#fff8dc" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="1040" cy="70" r="90" fill="url(#maaneglod)"/>
+      <circle cx="1040" cy="70" r="34" fill="#fff4cf"/>
+      <circle cx="1054" cy="62" r="30" fill="#163b57"/>
+      <g fill="#fff" class="stjerner">
+        <circle cx="90" cy="40" r="2"/><circle cx="210" cy="90" r="1.5"/><circle cx="340" cy="30" r="2"/>
+        <circle cx="480" cy="70" r="1.4"/><circle cx="610" cy="25" r="2.2"/><circle cx="760" cy="80" r="1.5"/>
+        <circle cx="880" cy="35" r="1.8"/><circle cx="1150" cy="130" r="1.6"/><circle cx="40" cy="140" r="1.4"/>
+      </g>
+      <path d="M0 210 Q150 170 300 200 T600 195 T900 190 T1200 200 V260 H0Z" fill="#1d4a6b"/>
+      <g fill="#0e3a2f">
+        <path d="M120 215 l30 -70 l30 70z"/><path d="M128 190 l22 -55 l22 55z"/>
+        <path d="M980 210 l26 -60 l26 60z"/><path d="M1060 220 l34 -80 l34 80z"/><path d="M1068 190 l26 -60 l26 60z"/>
+      </g>
+      <g>
+        <path d="M420 220 v-40 l40 -30 l40 30 v40z" fill="#8c2f39"/>
+        <path d="M410 182 l50 -38 l50 38" fill="none" stroke="#f4f7fb" stroke-width="8" stroke-linejoin="round"/>
+        <rect x="448" y="190" width="24" height="30" fill="#5a1d24"/>
+        <rect x="428" y="188" width="14" height="14" fill="#ffd36e"/><rect x="478" y="188" width="14" height="14" fill="#ffd36e"/>
+        <path d="M700 222 v-34 l32 -24 l32 24 v34z" fill="#b5651d"/>
+        <path d="M692 190 l40 -30 l40 30" fill="none" stroke="#f4f7fb" stroke-width="7" stroke-linejoin="round"/>
+        <rect x="722" y="198" width="20" height="24" fill="#6b3a10"/>
+        <rect x="706" y="194" width="11" height="11" fill="#ffd36e"/><rect x="747" y="194" width="11" height="11" fill="#ffd36e"/>
+      </g>
+      <path d="M0 232 Q300 214 600 228 T1200 226 V260 H0Z" fill="#f4f7fb"/>
+    </svg>
+
+    <div class="topp-tekst">
+      <p class="overtittel">Julekalender 2026</p>
+      <h1>24 luker med <span>Gemini</span> og <span>NotebookLM</span></h1>
+      <p class="ingress">Hver dag i desember åpner du en ny luke med en oppdagelse, et tips og en utfordring – for lærere og elever i videregående skole.</p>
+      <div class="fremdrift" aria-live="polite">
+        <div class="fremdrift-linje" role="progressbar" aria-label="Åpnede luker" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+          <span id="fremdrift-fyll"></span>
+        </div>
+        <p id="fremdrift-tekst">Du har åpnet 0 av 24 luker.</p>
+      </div>
+    </div>
+  </header>
+
+  <div id="testbanner" class="testbanner" hidden></div>
+
+  <main>
+    <h2 class="skjult">Lukene</h2>
+    <ol id="kalender" class="kalender" aria-describedby="kalender-hjelp"></ol>
+    <p id="kalender-hjelp" class="hjelp">Lukene kan åpnes fra og med sin dato. Åpnede luker huskes i denne nettleseren.</p>
+
+    <section class="lag-selv" aria-labelledby="lag-selv-tittel">
+      <h2 id="lag-selv-tittel">Lag din egen julekalender med Gemini</h2>
+      <p>Pedagog Malmö har delt et ferdig innholdsdokument med 24 luker og en prompt som får Gemini til å bygge kalenderen som en interaktiv nettside. Vi har oversatt begge til norsk.</p>
+      <ul>
+        <li><a href="dokumenter/24-dager-med-gemini.html">24 dager med Gemini – innholdet i alle 24 lukene</a></li>
+        <li><a href="dokumenter/prompt-julekalender.html">Manual og prompt: lag en julekalender med Gemini Notebook</a></li>
+      </ul>
+      <p><a href="dokumenter/index.html">Om dokumentene, kilde og rettigheter</a></p>
+    </section>
+  </main>
+
+  <dialog id="luke-dialog" class="luke-dialog" aria-labelledby="dialog-tittel">
+    <article>
+      <header class="dialog-topp">
+        <p class="dialog-dato" id="dialog-dato"></p>
+        <h2 id="dialog-tittel"></h2>
+        <p class="merkelapp" id="dialog-merkelapp"></p>
+        <button type="button" class="lukk" id="lukk-dialog" aria-label="Lukk luken">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <section class="blokk oppdagelse">
+        <h3>Oppdagelse</h3>
+        <p id="dialog-oppdagelse"></p>
+      </section>
+      <section class="blokk tips">
+        <h3>Tips</h3>
+        <p id="dialog-tips"></p>
+      </section>
+      <section class="blokk utfordring">
+        <h3>Utfordring</h3>
+        <p id="dialog-utfordring"></p>
+      </section>
+      <nav class="dialog-nav" aria-label="Bla mellom luker">
+        <button type="button" id="forrige-luke">&larr; Forrige luke</button>
+        <button type="button" id="neste-luke">Neste luke &rarr;</button>
+      </nav>
+    </article>
+  </dialog>
+
+  <div id="melding" class="melding" role="status" aria-live="polite"></div>
+
+  <footer class="bunn">
+    <p>Laget for lærere og elever i videregående skole. Inspirert av
+      <a href="https://pedagog.malmo.se/bloggposter/skapa-en-interaktiv-julkalender-med-gemini-notebook/">«Skapa en interaktiv julkalender med Gemini Notebook»</a>
+      av Martina Soomro, Pedagog Malmö.</p>
+    <p>Alle illustrasjoner er laget for denne siden (SVG og CSS). Gemini og NotebookLM er varemerker som tilhører Google LLC. Siden er ikke laget av eller tilknyttet Google.</p>
+    <p>Funksjoner og navn i KI-verktøy endres ofte, og tilgjengeligheten kan avhenge av konto og skolens innstillinger. Følg alltid skolens retningslinjer for bruk av KI.</p>
+    <p><button type="button" id="nullstill" class="lenkeknapp">Nullstill åpnede luker</button></p>
+  </footer>
+
+  <script src="js/luker.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
